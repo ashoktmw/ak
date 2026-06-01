@@ -1,28 +1,190 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
-        <meta name="author" content="" />
-        <title>Ashok's Resume </title>
+        <meta name="description" content="Ashok Kumar Selvam - Staff DevOps Engineer Resume" />
+        <meta name="author" content="Ashok Kumar Selvam" />
+        <title>Ashok's Resume</title>
         <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
-        <!-- Font Awesome icons (free version)-->
-        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-        <!-- Google fonts-->
-        <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet" type="text/css" />
-        <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css" />
-        <!-- Core theme CSS (includes Bootstrap)-->
+        <!-- Font Awesome 6.6.0 -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" />
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Saira+Extra+Condensed:wght@500;700&family=Muli:ital,wght@0,400;0,800;1,400&display=swap" rel="stylesheet" />
+        <!-- AOS Animate On Scroll -->
+        <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+        <!-- Bootstrap 5.3.3 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+        <!-- Core theme CSS -->
         <link href="css/styles.css" rel="stylesheet" />
+        <style>
+            /* ── scroll progress bar ── */
+            #progress-bar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 3px;
+                width: 0%;
+                background: linear-gradient(90deg, #bd5d38, #f4a26a);
+                z-index: 9999;
+                transition: width .1s linear;
+            }
+
+            /* ── dark mode overrides ── */
+            [data-bs-theme="dark"] body {
+                background-color: #121212;
+                color: #e0e0e0;
+            }
+            [data-bs-theme="dark"] #sideNav {
+                background-color: #1a1a2e !important;
+            }
+            [data-bs-theme="dark"] .resume-section {
+                background-color: #1e1e1e;
+            }
+            [data-bs-theme="dark"] h1, [data-bs-theme="dark"] h2,
+            [data-bs-theme="dark"] h3, [data-bs-theme="dark"] h4 {
+                color: #f0f0f0;
+            }
+            [data-bs-theme="dark"] table th {
+                background-color: #2d2d2d;
+                color: #e0e0e0;
+            }
+            [data-bs-theme="dark"] table td {
+                color: #ccc;
+                border-color: #444;
+            }
+            [data-bs-theme="dark"] table th {
+                border-color: #555;
+            }
+
+            /* ── dark mode toggle button ── */
+            #theme-toggle {
+                background: transparent;
+                border: 1px solid rgba(255,255,255,.4);
+                border-radius: 50%;
+                color: #fff;
+                width: 36px;
+                height: 36px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-top: .5rem;
+                transition: background .2s;
+            }
+            #theme-toggle:hover { background: rgba(255,255,255,.15); }
+
+            /* ── skill bars ── */
+            .skill-bar-wrap { margin-bottom: 1rem; }
+            .skill-label {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: .3rem;
+                font-weight: 500;
+                font-size: .9rem;
+            }
+            .skill-bar-bg {
+                background: #e9ecef;
+                border-radius: 50px;
+                height: 10px;
+                overflow: hidden;
+            }
+            [data-bs-theme="dark"] .skill-bar-bg { background: #333; }
+            .skill-bar-fill {
+                height: 100%;
+                border-radius: 50px;
+                width: 0;
+                background: linear-gradient(90deg, #bd5d38, #f4a26a);
+                transition: width 1.2s cubic-bezier(.25,.8,.25,1);
+            }
+
+            /* ── typed cursor ── */
+            .typed-cursor { color: #bd5d38; }
+
+            /* ── scroll-to-top ── */
+            #back-to-top {
+                position: fixed;
+                bottom: 2rem;
+                right: 2rem;
+                background: #bd5d38;
+                color: #fff;
+                border: none;
+                border-radius: 50%;
+                width: 44px;
+                height: 44px;
+                font-size: 1.1rem;
+                cursor: pointer;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 4px 12px rgba(0,0,0,.2);
+                z-index: 1050;
+                transition: opacity .3s, transform .3s;
+            }
+            #back-to-top:hover { transform: translateY(-3px); }
+
+            /* ── badge pills for skills icons ── */
+            .skill-icon-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: .6rem;
+                margin-bottom: 1.5rem;
+            }
+            .skill-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: .4rem;
+                background: #bd5d3815;
+                border: 1px solid #bd5d3840;
+                border-radius: 50px;
+                padding: .35rem .8rem;
+                font-size: .85rem;
+                font-weight: 500;
+                color: #bd5d38;
+                transition: background .2s, transform .2s;
+            }
+            .skill-pill:hover { background: #bd5d3825; transform: translateY(-2px); }
+
+            /* ── section fade-in base ── */
+            .resume-section { transition: background .3s; }
+
+            /* ── interest items ── */
+            .interest-item {
+                display: inline-flex;
+                align-items: center;
+                gap: .5rem;
+                margin-right: 1.5rem;
+                margin-bottom: .5rem;
+                font-size: 1rem;
+            }
+
+            /* ── footer ── */
+            footer {
+                text-align: center;
+                padding: 1.2rem;
+                font-size: .85rem;
+                color: #888;
+            }
+        </style>
     </head>
     <body id="page-top">
-        <!-- Navigation-->
+        <!-- Scroll progress -->
+        <div id="progress-bar"></div>
+
+        <!-- Navigation -->
         <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
             <a class="navbar-brand js-scroll-trigger" href="#page-top">
-                <span class="d-block d-lg-none">Ashok kumar Selvam</span>
-                <span class="d-none d-lg-block"><img class="img-fluid img-profile  mx-auto mb-2" src="assets/img/profile.jpg" alt="Circle" /></span>
+                <span class="d-block d-lg-none">Ashok Kumar Selvam</span>
+                <span class="d-none d-lg-block">
+                    <img class="img-fluid img-profile mx-auto mb-2" src="assets/img/profile.jpg" alt="Profile" />
+                </span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
+                aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
                 <ul class="navbar-nav">
                     <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about">About</a></li>
@@ -32,293 +194,404 @@
                     <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#interests">Interests</a></li>
                     <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#awards">Awards</a></li>
                 </ul>
+                <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
             </div>
         </nav>
-        <!-- Page Content-->
+
+        <!-- Page Content -->
         <div class="container-fluid p-0">
-            <!-- About-->
+
+            <!-- About -->
             <section class="resume-section" id="about">
                 <div class="resume-section-content">
                     <h1 class="mb-0">
                         ASHOK KUMAR
-                        <span class="text-primary">SELVAM   </span>
+                        <span class="text-primary">SELVAM</span>
                     </h1>
-                    <div class="subheading mb-5">
-                         HOUSTON, TX 77084 · (346) 302-9180 ·
+                    <div class="subheading mb-3">
+                        HOUSTON, TX 77084 &middot; (346) 302-9180 &middot;
                         <a href="mailto:ashokselvam89@gmail.com">ashokselvam89@gmail.com</a>
                     </div>
-                    <p class="lead mb-5">Master's Degree in Technology (Information Security) with around 15 years of overall IT Experience as <strong>Cloud & Staff DevOps Engineer</strong> in Customer facing environments with a 
-                        strong background in the E-commerce domain. Recognized for expertise in Automation of DevOps processes using Python & Shell scripting, setting up disaster recovery systems(HADR), 
-                        implementing CI/CD pipelines, managing deployments and ensuring business continuity.
-                        Proficient in GCP containerization technologies like Docker, 
-                        GKE & Kubernetes,buckets,cloud armor configuration management using Ansible and infrastructure provisioning using Terraform.
-                        Responsible as SRE lead that our applications and infrastructure are effectively monitored for availability,
-                        performance, and functionality, and that alerts driven by our monitoring systems are accurate and actionable.</p>
+                    <div class="subheading mb-4 text-primary" style="font-size:1rem; font-weight:600; min-height:1.5rem;">
+                        <span id="typed-role"></span>
+                    </div>
+                    <p class="lead mb-5">
+                        Master's Degree in Technology (Information Security) with around 15 years of overall IT Experience as
+                        <strong>Cloud &amp; Staff DevOps Engineer</strong> in Customer facing environments with a strong background
+                        in the E-commerce domain. Recognized for expertise in Automation of DevOps processes using Python &amp; Shell
+                        scripting, setting up disaster recovery systems (HADR), implementing CI/CD pipelines, managing deployments
+                        and ensuring business continuity. Proficient in GCP containerization technologies like Docker, GKE &amp;
+                        Kubernetes, Buckets, Cloud Armor; configuration management using Ansible and infrastructure provisioning
+                        using Terraform. Responsible as SRE lead that our applications and infrastructure are effectively monitored
+                        for availability, performance, and functionality, and that alerts driven by our monitoring systems are
+                        accurate and actionable.
+                    </p>
                     <div class="social-icons">
-                        <a class="social-icon" href="https://www.linkedin.com/in/ashokselvam89/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                        <a class="social-icon" href="https://github.com/ashoktmw" target="_blank"><i class="fab fa-github"></i></a> 
+                        <a class="social-icon" href="https://www.linkedin.com/in/ashokselvam89/" target="_blank" rel="noopener">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a class="social-icon" href="https://github.com/ashoktmw" target="_blank" rel="noopener">
+                            <i class="fab fa-github"></i>
+                        </a>
                     </div>
                 </div>
             </section>
             <hr class="m-0" />
-            <!-- Experience-->
+
+            <!-- Experience -->
             <section class="resume-section" id="experience">
                 <div class="resume-section-content">
-                    <h2 class="mb-1">Experience</h2>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <h2 class="mb-5" data-aos="fade-right">Experience</h2>
+
+                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5" data-aos="fade-up">
                         <div class="flex-grow-1">
-                            <h3 class="mb-0">STAFF SOFTWARE DEVOPS Engineer</h3>
-                            <a href="https://www.tailoredbrands.com" target="_blank" class="subheading mb-3" style="text-decoration: none;">TAILORED BRANDS</a>
+                            <h3 class="mb-0">Staff Software DevOps Engineer</h3>
+                            <a href="https://www.tailoredbrands.com" target="_blank" rel="noopener" class="subheading mb-3" style="text-decoration:none;">Tailored Brands</a>
                             <ul>
-                                <li><strong>Why I'am here:</strong> Building infrastructure in GCP-GKE cloud with e-Commerce platform through CDN, automated CI/CD Pipelines, monitoring/alerting.</li>
-                                <li><strong>HCL Commerce (IBM WebSphere Commerce):</strong>12 years of IT experience in e-Commerce using IBM WebSphere Commerce in various cloud/on-prem systems.</li>
-                                <li><strong>Streamlined Automation:</strong> Implemented self-service models using rundeck,Ansible, Jenkins, and Terraform, automating numerous CI/CD pipelines to enhance deployment efficiency.</li>
-                                <li><strong>GKE Deployment:</strong> DEployed declarative, GitOps continuous delivery tool for GKE cluster, establishing a robust self-service model.</li>
+                                <li><strong>Why I'm here:</strong> Building infrastructure in GCP-GKE cloud with e-Commerce platform through CDN, automated CI/CD Pipelines, monitoring/alerting.</li>
+                                <li><strong>HCL Commerce (IBM WebSphere Commerce):</strong> 12 years of IT experience in e-Commerce using IBM WebSphere Commerce in various cloud/on-prem systems.</li>
+                                <li><strong>Streamlined Automation:</strong> Implemented self-service models using Rundeck, Ansible, Jenkins, and Terraform, automating numerous CI/CD pipelines to enhance deployment efficiency.</li>
+                                <li><strong>GKE Deployment:</strong> Deployed declarative, GitOps continuous delivery tool for GKE cluster, establishing a robust self-service model.</li>
                                 <li><strong>Multi-Cloud Expertise:</strong> Managed and optimized resources across AWS and GCP, ensuring seamless multi-cloud operations.</li>
-                                <li><strong>API Management with APIGEE:</strong> Onboarded workspaces, published APIs, and set up development portals using apigee API Management tools, enhancing API gateway.</li>
+                                <li><strong>API Management with APIGEE:</strong> Onboarded workspaces, published APIs, and set up development portals using APIGEE API Management tools, enhancing API gateway.</li>
                                 <li><strong>Scripting and Automation:</strong> Utilized Shell and Python scripts in conjunction with Ansible to automate various tasks, reducing manual workload and errors.</li>
-                                <li><strong>DevSecOps Integration:</strong> Actively contributed to DevSecOps tasks through Akamai security WAF,Botman rate control focusing on application security and compliance.</li>
-                                <li><strong>Monitoring/Alerting:</strong> Managed built/expert in Grafana,prometheus, Appdynamics to monitor all the cloud based systems, ensuring seamless multi-cloud,multi third party systems in one place monitoring.</li>
+                                <li><strong>DevSecOps Integration:</strong> Actively contributed to DevSecOps tasks through Akamai security WAF, Botman rate control focusing on application security and compliance.</li>
+                                <li><strong>Monitoring/Alerting:</strong> Expert in Grafana, Prometheus, AppDynamics to monitor all cloud-based systems, ensuring seamless multi-cloud, multi-third-party monitoring in one place.</li>
                             </ul>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">April 2022 - Present</span></div>
+                        <div class="flex-shrink-0"><span class="text-primary">April 2022 – Present</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+
+                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5" data-aos="fade-up" data-aos-delay="100">
                         <div class="flex-grow-1">
-                            <h3 class="mb-0">Senior DEVOPS Engineer</h3>
-                            <a href="https://www.tailoredbrands.com" target="_blank" class="subheading mb-3" style="text-decoration: none;">TAILORED BRANDS</a>
-                            <li>Administrating and handling site reliability role for 3 ecommerce websites: 
-                                <ul>
-                                    <li><a href="https://www.menswearhouse.com" target="_blank" style="font-weight: bold; color: rgb(126, 125, 125); text-decoration: none;">www.menswearhouse.com</a></li>
-                                    <li><a href="https://www.josbank.com" target="_blank" style="font-weight: bold; color: rgb(126, 125, 125); text-decoration: none;">www.josbank.com</a></li>
-                                    <li><a href="https://www.mooresclothing.ca" target="_blank" style="font-weight: bold; color: rgb(126, 125, 125); text-decoration: none;">www.mooresclothing.ca</a></li>
-                                </ul>
-                            </li>
-                            <li><strong>Migration:</strong> Led the migration of critical on-premises infrastructure to GCP-GKE cluster, for scalability and durabilty.</li>
-                            <li><strong>Automation:</strong> Implemented self-service models using rundeck,Ansible, Jenkins, and Terraform, automating numerous CI/CD pipelines to enhance deployment efficiency.</li>
-                            <li><strong>Monitoring/Alerting:</strong> Managed built/expert in Grafana,prometheus, Appdynamics to monitor all the cloud based systems with optimized approach, ensuring seamless multi-cloud,multi third party systems in one place monitoring.</li>
-                            <li><strong>Scripting and Automation:</strong> Utilized Shell and Python scripts in conjunction with Ansible to automate various tasks, reducing manual workload and errors.</li>
-                            <li><strong>Content Delivery Network:</strong> Akamai Configuration, traffic management, site acceleration,SSL Certificate installation,  reports and overall administration via Akamai's edge control portal..</li>
-                            <li><strong>Site Reliability:</strong>Work with multiple development teams to troubleshoot production issues and be involved in performance tuning and monitoring of the mission critical applications.</li>
+                            <h3 class="mb-0">Senior DevOps Engineer</h3>
+                            <a href="https://www.tailoredbrands.com" target="_blank" rel="noopener" class="subheading mb-3" style="text-decoration:none;">Tailored Brands</a>
+                            <ul>
+                                <li>Administrating and handling site reliability for 3 e-commerce websites:
+                                    <ul>
+                                        <li><a href="https://www.menswearhouse.com" target="_blank" rel="noopener" style="font-weight:bold;color:#7e7d7d;text-decoration:none;">www.menswearhouse.com</a></li>
+                                        <li><a href="https://www.josbank.com" target="_blank" rel="noopener" style="font-weight:bold;color:#7e7d7d;text-decoration:none;">www.josbank.com</a></li>
+                                        <li><a href="https://www.mooresclothing.ca" target="_blank" rel="noopener" style="font-weight:bold;color:#7e7d7d;text-decoration:none;">www.mooresclothing.ca</a></li>
+                                    </ul>
+                                </li>
+                                <li><strong>Migration:</strong> Led the migration of critical on-premises infrastructure to GCP-GKE cluster, for scalability and durability.</li>
+                                <li><strong>Automation:</strong> Implemented self-service models using Rundeck, Ansible, Jenkins, and Terraform, automating numerous CI/CD pipelines.</li>
+                                <li><strong>Monitoring/Alerting:</strong> Managed and expert in Grafana, Prometheus, AppDynamics to monitor all cloud-based systems.</li>
+                                <li><strong>Scripting and Automation:</strong> Utilized Shell and Python scripts with Ansible to automate various tasks, reducing manual workload and errors.</li>
+                                <li><strong>Content Delivery Network:</strong> Akamai configuration, traffic management, site acceleration, SSL Certificate installation, reports and overall administration via Akamai's Edge Control portal.</li>
+                                <li><strong>Site Reliability:</strong> Work with multiple development teams to troubleshoot production issues and be involved in performance tuning and monitoring of mission-critical applications.</li>
+                            </ul>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">August 2019 - April 2022</span></div>
+                        <div class="flex-shrink-0"><span class="text-primary">August 2019 – April 2022</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+
+                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5" data-aos="fade-up" data-aos-delay="200">
                         <div class="flex-grow-1">
                             <h3 class="mb-0">IT Analyst</h3>
-                            <a href="https://www.tcs.com" target="_blank" class="subheading mb-3" style="text-decoration: none;">TATA CONSULTANCY SERVICES </a>
-                            <p>Project: Dicks Sporting Goods Inc (Febrauary 2015 – Aug 2019) at Coraapolis,PA - 15108.</p>
+                            <a href="https://www.tcs.com" target="_blank" rel="noopener" class="subheading mb-3" style="text-decoration:none;">Tata Consultancy Services</a>
+                            <p>Project: Dick's Sporting Goods Inc (February 2015 – Aug 2019) at Coraopolis, PA 15108</p>
                             <ul>
-                                <li><strong>Why I'am here:</strong> Production Site Reliability Engineer team behind the skill set of  Websphere Commerce administrator(v7 and v8),Akamai,Crossview Application (CVCC).</li>
-                                <li><strong>IBM WebSphere Commerce:</strong>Responsible for patching,managing,upgrading and analyzing logs and performance metrics to modernize and stabilize the platform based on the business needs.</li>
-                                <li><strong>Troubleshoot:</strong> Work with multiple development teams to troubleshoot production issues and be involved in performance tuning and monitoring of the mission critical applications.</li>
-                                <li><strong>Monitoring/Alerting:</strong> Managed built/expert in Grafana,prometheus, Appdynamics to monitor all the onprem  and multi third party systems in one place monitoring.</li>
+                                <li><strong>Why I'm here:</strong> Production Site Reliability Engineer behind the skill set of WebSphere Commerce administrator (v7 and v8), Akamai, Crossview Application (CVCC).</li>
+                                <li><strong>IBM WebSphere Commerce:</strong> Responsible for patching, managing, upgrading and analyzing logs and performance metrics to modernize and stabilize the platform.</li>
+                                <li><strong>Troubleshoot:</strong> Worked with multiple development teams to troubleshoot production issues and be involved in performance tuning and monitoring of mission-critical applications.</li>
+                                <li><strong>Monitoring/Alerting:</strong> Expert in Grafana, Prometheus, AppDynamics to monitor on-prem and multi-third-party systems in one place.</li>
                             </ul>
                         </div>
                         <div class="flex-shrink-0"><span class="text-primary">August 2012 – August 2019</span></div>
                     </div>
-                    </section>
+                </div>
+            </section>
             <hr class="m-0" />
-            <!-- Education-->
+
+            <!-- Education -->
             <section class="resume-section" id="education">
                 <div class="resume-section-content">
-                    <h2 class="mb-5">Education</h2>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <h2 class="mb-5" data-aos="fade-right">Education</h2>
+
+                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5" data-aos="fade-up">
                         <div class="flex-grow-1">
                             <h3 class="mb-0">SRM University</h3>
                             <div class="subheading mb-3">Master of Technology [M.TECH]</div>
-                            <h3 style="color: grey;"><strong>Information Security & Computer Forensics</strong></h3>
+                            <h3 style="color:grey;"><strong>Information Security &amp; Computer Forensics</strong></h3>
                             <p>GPA: 8.60</p>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">August 2010 - May 2012</span></div>
+                        <div class="flex-shrink-0"><span class="text-primary">August 2010 – May 2012</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
+
+                    <div class="d-flex flex-column flex-md-row justify-content-between" data-aos="fade-up" data-aos-delay="100">
                         <div class="flex-grow-1">
-                            <h3 class="mb-0">St.Joseph's college of Engineering</h3>
+                            <h3 class="mb-0">St. Joseph's College of Engineering</h3>
                             <div class="subheading mb-3">Bachelor of Technology [B.TECH]</div>
-                            <h3 style="color: grey;"><strong>Information Technology  </strong></h3>
+                            <h3 style="color:grey;"><strong>Information Technology</strong></h3>
                             <p>Percentage: 69%</p>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">August 2006 - May 2010</span></div>
+                        <div class="flex-shrink-0"><span class="text-primary">August 2006 – May 2010</span></div>
                     </div>
                 </div>
             </section>
             <hr class="m-0" />
-            <!-- Skills-->
+
+            <!-- Skills -->
             <section class="resume-section" id="skills">
                 <div class="resume-section-content">
-                    <h2 class="mb-0">Skills</h2>
-                    <div class="subheading mb-3">Programming Languages & Tools</div>
-                    <ul class="list-inline dev-icons">
-                        <li class="list-inline-item"><i class="fab fa-jenkins"></i></li>
-                        <li class="list-inline-item"><i class="fab fa-github"></i></li>
-                        <li class="list-inline-item"><i class="fab fa-js-square"></i></li>
-                        <li class="list-inline-item"><i class="fab fa-java"></i></li>
-                        <li class="list-inline-item">Akamai</li>
-                        <li class="list-inline-item"><i class="fab fa-node-js"></i></li>
-                        <li class="list-inline-item"><i class="fab fa-git"></i></li>
-                        <li class="list-inline-item"><i class="fab fa-npm"></i></li>
-                        <li class="list-inline-item"><i class="fas fa-chart-line"></i> </li>
-                        <li class="list-inline-item"><i class="fab fa-google"></i></li>
-                    </ul>
-                    <style>
-                        table {
-                            width: 100%; /* Start with full width */
-                            max-width: 80%; /* Limit maximum width */
-                            border-collapse: collapse;
-                            margin-bottom: 10px; /* Add margin for spacing */
-                        }
-                        th, td {
-                            border: 1px solid #807e7e;
-                            padding: 6px;
-                            text-align: center;
-                        }
-                        th {
-                            background-color: #f2f2f2;
-                        }
-                
-                        /* Responsive table adjustments */
-                        @media (max-width: 768px) {
-                            table {
-                                max-width: 100%; /* Full width on smaller screens */
-                            }
-                        }
-                    </style>
-                    <body>
-                        <h2>DevOps Tools and Technologies</h2>
-                        <table>
-                            <tr>
-                                <th>Category</th>
-                                <th>Tools/Technologies</th>
-                            </tr>
-                            <tr>
-                                <td>Version Control System</td>
-                                <td>Github, Bitbucket</td>
-                            </tr>
-                            <tr>
-                                <td>Scripting</td>
-                                <td>Shell, Python</td>
-                            </tr>
-                            <tr>
-                                <td>Cloud Environment</td>
-                                <td>AWS and  GCP</td>
-                            </tr>
-                            <tr>
-                                <td>Configuration Management Tool</td>
-                                <td>Ansible and Rundeck</td>
-                            </tr>
-                            <tr>
-                                <td>Infrastructure as Code Tool</td>
-                                <td>Terraform and Atlantis</td>
-                            </tr>
-                            <tr>
-                                <td>Containerization Tool</td>
-                                <td>Docker</td>
-                            </tr>
-                            <tr>
-                                <td>Container Orchestration Engine</td>
-                                <td>Kubernetes</td>
-                            </tr>
-                            <tr>
-                                <td>CI/CD Tools</td>
-                                <td>Atlassian Bamboo, Jenkins,ArgoCD and Github Actions</td>
-                            </tr>
-                            <tr>
-                                <td>Content Delivery Network CDN</td>
-                                <td>Akamai CDN,Botman,WAF,Url Redirects</td>
-                            </tr>
-                            <tr>
-                                <td>Operating System</td>
-                                <td>Linux, Windows</td>
-                            </tr>
-                            <tr>
-                                <td>Monitoring Tools</td>
-                                <td>Grafana,prometheus,Google monitoring,Sumologic and Appdynamics</td>
-                            </tr>
-                            <tr>
-                                <td>Application Server</td>
-                                <td>Tomcat, Websphere Commerce Server</td>
-                            </tr>
-                            <tr>
-                                <td>Artifact Repository Manager</td>
-                                <td>Google artifact registry</td>
-                            </tr>
-                            <tr>
-                                <td>Code Quality Management Tool</td>
-                                <td>SonarCube</td>
-                            </tr>
+                    <h2 class="mb-4" data-aos="fade-right">Skills</h2>
+
+                    <!-- Icon pills -->
+                    <div class="subheading mb-3">Tools &amp; Technologies</div>
+                    <div class="skill-icon-grid mb-4" data-aos="fade-up">
+                        <span class="skill-pill"><i class="fab fa-jenkins"></i> Jenkins</span>
+                        <span class="skill-pill"><i class="fab fa-github"></i> GitHub</span>
+                        <span class="skill-pill"><i class="fab fa-git-alt"></i> Git</span>
+                        <span class="skill-pill"><i class="fab fa-docker"></i> Docker</span>
+                        <span class="skill-pill"><i class="fab fa-python"></i> Python</span>
+                        <span class="skill-pill"><i class="fab fa-linux"></i> Linux</span>
+                        <span class="skill-pill"><i class="fab fa-aws"></i> AWS</span>
+                        <span class="skill-pill"><i class="fab fa-google"></i> GCP</span>
+                        <span class="skill-pill"><i class="fab fa-node-js"></i> Node.js</span>
+                        <span class="skill-pill"><i class="fas fa-shield-alt"></i> Akamai</span>
+                        <span class="skill-pill"><i class="fas fa-chart-line"></i> Grafana</span>
+                        <span class="skill-pill"><i class="fas fa-cubes"></i> Kubernetes</span>
+                        <span class="skill-pill"><i class="fas fa-code-branch"></i> Terraform</span>
+                        <span class="skill-pill"><i class="fas fa-cogs"></i> Ansible</span>
+                        <span class="skill-pill"><i class="fas fa-infinity"></i> ArgoCD</span>
+                    </div>
+
+                    <!-- Animated skill bars -->
+                    <div class="subheading mb-3">Proficiency</div>
+                    <div class="row" data-aos="fade-up">
+                        <div class="col-md-6">
+                            <div class="skill-bar-wrap">
+                                <div class="skill-label"><span>GCP / GKE / Kubernetes</span><span>95%</span></div>
+                                <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="95"></div></div>
+                            </div>
+                            <div class="skill-bar-wrap">
+                                <div class="skill-label"><span>CI/CD (Jenkins, ArgoCD, GitHub Actions)</span><span>92%</span></div>
+                                <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="92"></div></div>
+                            </div>
+                            <div class="skill-bar-wrap">
+                                <div class="skill-label"><span>Terraform / Ansible / IaC</span><span>90%</span></div>
+                                <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90"></div></div>
+                            </div>
+                            <div class="skill-bar-wrap">
+                                <div class="skill-label"><span>Python &amp; Shell Scripting</span><span>88%</span></div>
+                                <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88"></div></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="skill-bar-wrap">
+                                <div class="skill-label"><span>Monitoring (Grafana, Prometheus, AppDynamics)</span><span>90%</span></div>
+                                <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90"></div></div>
+                            </div>
+                            <div class="skill-bar-wrap">
+                                <div class="skill-label"><span>Akamai CDN / WAF / Security</span><span>85%</span></div>
+                                <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85"></div></div>
+                            </div>
+                            <div class="skill-bar-wrap">
+                                <div class="skill-label"><span>AWS</span><span>80%</span></div>
+                                <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80"></div></div>
+                            </div>
+                            <div class="skill-bar-wrap">
+                                <div class="skill-label"><span>HCL / IBM WebSphere Commerce</span><span>93%</span></div>
+                                <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="93"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tools table -->
+                    <h3 class="mt-5 mb-3" data-aos="fade-right">DevOps Tools &amp; Technologies</h3>
+                    <div class="table-responsive" data-aos="fade-up">
+                        <table class="table table-bordered table-hover align-middle" style="max-width:80%;">
+                            <thead class="table-light">
+                                <tr><th>Category</th><th>Tools / Technologies</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Version Control System</td><td>GitHub, Bitbucket</td></tr>
+                                <tr><td>Scripting</td><td>Shell, Python</td></tr>
+                                <tr><td>Cloud Environment</td><td>AWS, GCP</td></tr>
+                                <tr><td>Configuration Management</td><td>Ansible, Rundeck</td></tr>
+                                <tr><td>Infrastructure as Code</td><td>Terraform, Atlantis</td></tr>
+                                <tr><td>Containerization</td><td>Docker</td></tr>
+                                <tr><td>Container Orchestration</td><td>Kubernetes</td></tr>
+                                <tr><td>CI/CD Tools</td><td>Atlassian Bamboo, Jenkins, ArgoCD, GitHub Actions</td></tr>
+                                <tr><td>CDN</td><td>Akamai CDN, Botman, WAF, URL Redirects</td></tr>
+                                <tr><td>Operating System</td><td>Linux, Windows</td></tr>
+                                <tr><td>Monitoring Tools</td><td>Grafana, Prometheus, Google Monitoring, Sumo Logic, AppDynamics</td></tr>
+                                <tr><td>Application Server</td><td>Tomcat, WebSphere Commerce Server</td></tr>
+                                <tr><td>Artifact Repository</td><td>Google Artifact Registry</td></tr>
+                                <tr><td>Code Quality</td><td>SonarQube</td></tr>
+                            </tbody>
                         </table>
-                    </body>
+                    </div>
                 </div>
             </section>
             <hr class="m-0" />
-            <!-- Interests-->
+
+            <!-- Interests -->
             <section class="resume-section" id="interests">
                 <div class="resume-section-content">
-                    <h2 class="mb-5">Interests</h2>
-                    <ul class="list-unstyled">
-                        <li class="interest-item">
-                            <i class="fas fa-running"></i> Running
-                        </li>
-                        <li class="interest-item">
-                            <i class="fas fa-film"></i> Movies
-                        </li>
-                        <li class="interest-item">
-                            <i class="fas fa-volleyball-ball"></i> Volleyball
-                        </li>
-                        <li class="interest-item">
-                            <i class="fas fa-globe"></i> Traveling
-                        </li>
-                        <li class="interest-item">
-                            <i class="fas fa-seedling"></i> Gardening
-                        </li>
-                       <br> 
-                        <div class="content">
-                            <h4 style="color: grey;">Apart from being a Professional work, I enjoy most of my time being outdoors.</h4>
-                            <p style="color: grey;">I spend a large amount of my free time exploring the latest technology advancements in the Internet world.</p>
-                        </div>
+                    <h2 class="mb-5" data-aos="fade-right">Interests</h2>
+                    <div class="mb-4" data-aos="fade-up">
+                        <span class="interest-item"><i class="fas fa-running text-primary"></i> Running</span>
+                        <span class="interest-item"><i class="fas fa-film text-primary"></i> Movies</span>
+                        <span class="interest-item"><i class="fas fa-volleyball-ball text-primary"></i> Volleyball</span>
+                        <span class="interest-item"><i class="fas fa-globe text-primary"></i> Traveling</span>
+                        <span class="interest-item"><i class="fas fa-seedling text-primary"></i> Gardening</span>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="100">
+                        <h5 style="color:grey;">Apart from being a Professional, I enjoy most of my time being outdoors.</h5>
+                        <p style="color:grey;">I spend a large amount of my free time exploring the latest technology advancements in the Internet world.</p>
+                    </div>
                 </div>
             </section>
             <hr class="m-0" />
-            <!-- Awards-->
+
+            <!-- Awards -->
             <section class="resume-section" id="awards">
                 <div class="resume-section-content">
-                    <h2 class="mb-5">Awards & Certifications</h2>
-                    <ul class="fa-ul mb-5">
-                        <li>
+                    <h2 class="mb-5" data-aos="fade-right">Awards &amp; Certifications</h2>
+                    <ul class="fa-ul mb-0" data-aos="fade-up">
+                        <li class="mb-3">
                             <span class="fa-li"><i class="fas fa-trophy text-warning"></i></span>
-
-                            GCP Fundamentals: Core Infrastructure <a href="https://www.coursera.org/account/accomplishments/certificate/93JHMQDB5NU4" target="_blank">Certificate verify</a>- <strong>Google Cloud Platform</strong>
+                            GCP Fundamentals: Core Infrastructure &mdash;
+                            <a href="https://www.coursera.org/account/accomplishments/certificate/93JHMQDB5NU4" target="_blank" rel="noopener">Certificate verify</a>
+                            &mdash; <strong>Google Cloud Platform</strong>
                         </li>
-                        <li>
-                            <span class="fa-li"><i class="fas fa-trophy text-warning" ></i></span>
-                        <strong> IBM WebSphere Commerce  V7 System Administration </strong> – <a href="https://www.youracclaim.com/go/A3Mh9cgOzfErKX934Pdu5g" target="_blank">Foundations Badge verify</a>
-                        </li>
-                        <li>
+                        <li class="mb-3">
                             <span class="fa-li"><i class="fas fa-trophy text-warning"></i></span>
-                             Query Mastery and  Administrator Certified  - Sumologic Log monitoring
+                            <strong>IBM WebSphere Commerce V7 System Administration</strong> &mdash;
+                            <a href="https://www.youracclaim.com/go/A3Mh9cgOzfErKX934Pdu5g" target="_blank" rel="noopener">Foundations Badge verify</a>
                         </li>
-
-                        <li>
+                        <li class="mb-3">
                             <span class="fa-li"><i class="fas fa-trophy text-warning"></i></span>
-
-                            ITIL Foundation V3EX0-101 certified professional
+                            Query Mastery &amp; Administrator Certified &mdash; Sumo Logic Log Monitoring
                         </li>
-                        <li>
+                        <li class="mb-3">
                             <span class="fa-li"><i class="fas fa-trophy text-warning"></i></span>
-
-                            RHCE – Red Hat Linux Certified Engineer, Certified Number 130-149-008
+                            ITIL Foundation V3 EX0-101 Certified Professional
+                        </li>
+                        <li class="mb-3">
+                            <span class="fa-li"><i class="fas fa-trophy text-warning"></i></span>
+                            RHCE &mdash; Red Hat Certified Engineer, Certified Number 130-149-008
                         </li>
                     </ul>
                 </div>
             </section>
-        </div>
+
+        </div><!-- /.container-fluid -->
+
         <footer>
-            <center>&copy; 2024 Ashok Kumar Selvam. All rights reserved.</center>
+            &copy; 2025 Ashok Kumar Selvam. All rights reserved.
         </footer>
-        <!-- Bootstrap core JS-->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Core theme JS-->
+
+        <!-- Scroll to top -->
+        <button id="back-to-top" aria-label="Back to top">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+
+        <!-- Bootstrap 5.3.3 -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <!-- AOS -->
+        <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+        <!-- Typed.js -->
+        <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+        <!-- Core theme JS -->
         <script src="js/scripts.js"></script>
+
+        <script>
+        (() => {
+            'use strict';
+
+            /* ── AOS init ── */
+            AOS.init({ duration: 700, once: true, offset: 80 });
+
+            /* ── Typed.js ── */
+            new Typed('#typed-role', {
+                strings: [
+                    'Staff DevOps Engineer',
+                    'Cloud &amp; SRE Lead',
+                    'GCP / GKE Specialist',
+                    'CI/CD Automation Expert',
+                    'Infrastructure as Code Practitioner'
+                ],
+                typeSpeed: 50,
+                backSpeed: 30,
+                backDelay: 2000,
+                loop: true
+            });
+
+            /* ── Scroll progress bar ── */
+            const progressBar = document.getElementById('progress-bar');
+            window.addEventListener('scroll', () => {
+                const scrolled = window.scrollY;
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                progressBar.style.width = `${(scrolled / maxScroll) * 100}%`;
+            });
+
+            /* ── Animated skill bars via Intersection Observer ── */
+            const skillObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                            bar.style.width = bar.dataset.width + '%';
+                        });
+                        skillObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            document.querySelectorAll('[data-aos]').forEach(el => skillObserver.observe(el));
+            const skillSection = document.getElementById('skills');
+            if (skillSection) skillObserver.observe(skillSection);
+
+            /* ── Scroll-to-top button ── */
+            const backToTop = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                backToTop.style.display = window.scrollY > 400 ? 'flex' : 'none';
+            });
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            /* ── Dark mode toggle ── */
+            const themeToggle = document.getElementById('theme-toggle');
+            const html = document.documentElement;
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            html.setAttribute('data-bs-theme', savedTheme);
+            themeToggle.innerHTML = savedTheme === 'dark'
+                ? '<i class="fas fa-sun"></i>'
+                : '<i class="fas fa-moon"></i>';
+
+            themeToggle.addEventListener('click', () => {
+                const current = html.getAttribute('data-bs-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-bs-theme', next);
+                localStorage.setItem('theme', next);
+                themeToggle.innerHTML = next === 'dark'
+                    ? '<i class="fas fa-sun"></i>'
+                    : '<i class="fas fa-moon"></i>';
+            });
+
+            /* ── Collapse navbar on nav-link click (mobile) ── */
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            document.querySelectorAll('#navbarResponsive .nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.getComputedStyle(navbarToggler).display !== 'none') {
+                        navbarToggler.click();
+                    }
+                });
+            });
+
+            /* ── Bootstrap ScrollSpy ── */
+            const sideNav = document.querySelector('#sideNav');
+            if (sideNav) {
+                new bootstrap.ScrollSpy(document.body, {
+                    target: '#sideNav',
+                    rootMargin: '0px 0px -40%'
+                });
+            }
+        })();
+        </script>
     </body>
 </html>
